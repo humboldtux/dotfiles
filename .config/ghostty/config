@@ -61,9 +61,9 @@ title = " "
 window-padding-balance = true
 window-padding-x = 5
 window-padding-y = 0
-windows-save-state = always
+#windows-save-state = always
 
 # keybindings
-keybind = cmd+s>r = reload_config
-keybind = cmd+s>x = close_surface
+#keybind = cmd+s>r = reload_config
+#keybind = cmd+s>x = close_surface
 
