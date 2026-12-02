@@ -1,125 +1,64 @@
+// ============================================================================
+// Zellij 0.46.1 — config consolidée 2026-12-02
+// (ancienne version : ~/agent-lab/zellij/backup/config.kdl.pre-mocha-2026-12-02)
+// Docs : https://zellij.dev/documentation/configuration.html
+// ============================================================================
+
+// --- Thème ------------------------------------------------------------------
+// Thème intégré au binaire (assets/themes, maintenu par l'amont) :
+// une seule ligne, aucune palette à redéfinir. Cohérent avec le thème
+// catppuccin-mocha de Ghostty (~/.config/ghostty/config).
+theme "catppuccin-mocha"
+
+// --- Layout, sessions, frames -------------------------------------------------
+// Layout par défaut au démarrage (habitude existante).
+default_layout "compact"
+// Plusieurs clients attachés voient la même vue (habitude existante).
+mirror_session true
+// Frames allumées avec le style léger « titles » (nouveau en 0.46) :
+// une ligne en haut de chaque pane avec le titre, pas de bordure complète.
+// Indispensable pour les marqueurs d'attention des coding agents.
+pane_frames true
+pane_frame_style "titles"
+
+// --- Mode agent (bloc attention, nouveau en 0.46) -----------------------------
+// Détecte l'état de chaque pane par l'activité de sortie :
+//   working  → l'agent produit encore de la sortie
+//   needs you → sortie qui s'est tue après avoir été active (agent qui attend)
+//   failed   → exit code non nul d'une commande suivie
+//   done     → commande longue terminée
+// Délais par défaut (non posés ci-dessous) : commande longue > 10 s,
+// 10 s de sortie continue avant qu'on considère le silence, 3 s de silence.
+attention {
+    enabled true
+    // État dans le titre du frame (nécessite les frames, ci-dessus).
+    frame_markers true
+    // Symbole dans la tab bar quand un pane du tab a besoin de vous.
+    tab_markers true
+    // Annonce l'état de la session au terminal hôte via OSC 7501
+    // (working/blocked/error/done) ; inoffensif si le terminal ne le gère pas.
+    host_status true
+    // Les commandes shell non interactives > 10 s sont marquées « working »
+    // puis « done »/« failed ». Les apps TUI (agents) et les commandes
+    // interactives sont exclues automatiquement.
+    track_commands true
+    // Le silence compte dans tous les panes (pas seulement ceux watchés).
+    idle_rule "all"
+    // Carte de session au démarrage uniquement si quelque chose a besoin de vous.
+    startup_card "attention"
+    // Notifications via le terminal hôte (ignorées s'il ne supporte pas).
+    desktop_notifications {
+        needs_you true
+        failed true
+        done true
+    }
+}
+
+// --- Keybinds (habitudes existantes ; merge sur les defaults, pas clear) -------
 keybinds {
     normal {
         bind "Alt f" { ToggleFocusFullscreen; }
         bind "Alt n" { NewPane "Down"; }
         bind "Alt t" { NewTab; }
-    }
-}
-
-// Choose what to do when zellij receives SIGTERM, SIGINT, SIGQUIT or SIGHUP
-// eg. when terminal window with an active zellij session is closed
-// Options:
-//   - detach (Default)
-//   - quit
-//
-// on_force_close "quit"
-
-// Send a request for a simplified ui (without arrow fonts) to plugins
-// Options:
-//   - true
-//   - false (Default)
-//
-// simplified_ui true
-
-// Choose the path to the default shell that zellij will use for opening new panes
-// Default: $SHELL
-//
-// default_shell "fish"
-
-// Toggle between having pane frames around the panes
-// Options:
-//   - true (default)
-//   - false
-//
-pane_frames false
-
-// Choose the theme that is specified in the themes section.
-// Default: default
-//
-// theme "default"
-
-// The name of the default layout to load on startup
-// Default: "default"
-//
-// default_layout "compact"
-
-// Choose the mode that zellij uses when starting up.
-// Default: normal
-//
-// default_mode "locked"
-
-// Toggle enabling the mouse mode.
-// On certain configurations, or terminals this could
-// potentially interfere with copying text.
-// Options:
-//   - true (default)
-//   - false
-//
-// mouse_mode false
-
-// Configure the scroll back buffer size
-// This is the number of lines zellij stores for each pane in the scroll back
-// buffer. Excess number of lines are discarded in a FIFO fashion.
-// Valid values: positive integers
-// Default value: 10000
-//
-// scroll_buffer_size 10000
-
-// Provide a command to execute when copying text. The text will be piped to
-// the stdin of the program to perform the copy. This can be used with
-// terminal emulators which do not support the OSC 52 ANSI control sequence
-// that will be used by default if this option is not set.
-// Examples:
-//
-// copy_command "xclip -selection clipboard" // x11
-// copy_command "wl-copy"                    // wayland
-// copy_command "pbcopy"                     // osx
-
-// Choose the destination for copied text
-// Allows using the primary selection buffer (on x11/wayland) instead of the system clipboard.
-// Does not apply when using copy_command.
-// Options:
-//   - system (default)
-//   - primary
-//
-// copy_clipboard "primary"
-
-// Enable or disable automatic copy (and clear) of selection when releasing mouse
-// Default: true
-//
-// copy_on_select false
-
-// Path to the default editor to use to edit pane scrollbuffer
-// Default: $EDITOR or $VISUAL
-//
-// scrollback_editor "/usr/bin/vim"
-
-// When attaching to an existing session with other users,
-// should the session be mirrored (true)
-// or should each user have their own cursor (false)
-// Default: false
-//
-// mirror_session true
-
-// The folder in which Zellij will look for layouts
-//
-// layout_dir /path/to/my/layout_dir
-
-// The folder in which Zellij will look for themes
-//
-// theme_dir "/path/to/my/theme_dir"
-themes {
-    default {
-        fg 216 222 233
-        bg 46 52 64
-        black 59 66 82
-        red 191 97 106
-        green 163 190 140
-        yellow 235 203 139
-        blue 129 161 193
-        magenta 180 142 173
-        cyan 136 192 208
-        white 229 233 240
-        orange 208 135 112
     }
 }

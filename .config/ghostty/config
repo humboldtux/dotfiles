@@ -1,69 +1,46 @@
-# This is the configuration file for Ghostty.
-#
-# This template file has been automatically created at the following
-# path since Ghostty couldn't find any existing config files on your system:
-#
-#   /home/benedett/.config/ghostty/config
-#
-# The template does not set any default options, since Ghostty ships
-# with sensible defaults for all options. Users should only need to set
-# options that they want to change from the default.
-#
-# Run `ghostty +show-config --default --docs` to view a list of
-# all available config options and their default values.
-#
-# Additionally, each config option is also explained in detail
-# on Ghostty's website, at https://ghostty.org/docs/config.
+# Ghostty — config workstation (Debian 13 / GTK)
+# Mise à jour 2026-10-29 (revue des release notes 1.1.0 → 1.4.0, validée sur 1.3.1).
+# Docs des options : ghostty +show-config --default --docs
+# Valider ce fichier : ghostty +validate-config
 
-# Config syntax crash course
-# ==========================
-# # The config file consists of simple key-value pairs,
-# # separated by equals signs.
-# font-family = Iosevka
-# window-padding-x = 2
-#
-# # Spacing around the equals sign does not matter.
-# # All of these are identical:
-# key=value
-# key= value
-# key =value
-# key = value
-#
-# # Any line beginning with a # is a comment. It's not possible to put
-# # a comment after a config option, since it would be interpreted as a
-# # part of the value. For example, this will have a value of "#123abc":
-# background = #123abc
-#
-# # Empty values are used to reset config keys to default.
-# key =
-#
-# # Some config options have unique syntaxes for their value,
-# # which is explained in the docs for that config option.
-# # Just for example:
-# resize-overlay-duration = 4s 200ms
+# --- Police ---------------------------------------------------------------
 font-family = "CaskaydiaMono NF"
 #font-family = "JetBrainsMono NF Light"
 #font-family-bold = "CaskaydiaMono NF SemiBold"
 #font-family-bold-italic = "CaskaydiaMono NF SemiBold Italic"
-
-#theme = catppuccin-mocha
 font-size = 13
-#background-blur-radius = 20
-mouse-hide-while-typing = true
-window-decoration = false
-# background-opacity = 0.9
 
-#shell-integration-features = ssh-terminfo,ssh-env
-
-cursor-style = block
-adjust-cell-height = 35%
-title = " "
-window-padding-balance = true
+# --- Fenêtre ---------------------------------------------------------------
+# Depuis 1.1.0, sur GTK l'option prend auto/server/client/none
+# (le booléen false ≡ none, toujours accepté pour rétrocompat).
+window-decoration = none
 window-padding-x = 5
 window-padding-y = 0
-#windows-save-state = always
+window-padding-balance = true
+# Titre forcé = une espace = titre caché (pattern officiel du `title`).
+title = " "
 
-# keybindings
+# --- Terminal --------------------------------------------------------------
+mouse-hide-while-typing = true
+adjust-cell-height = 35%
+
+# --- Intégration shell -----------------------------------------------------
+# Features par défaut 1.3.1 (cursor, no-sudo, title, path) + features SSH
+# (depuis 1.2.0) : terminfo Ghostty installé sur les hôtes distants
+# (TERM=xterm-ghostty si possible), sinon repli sur TERM=xterm-256color
+# + variables d'environnement (COLORTERM, TERM_PROGRAM).
+# Pas de mot-clé « default » en 1.3.1 : les features omises gardent leur
+# valeur par défaut, d'où la liste explicite.
+shell-integration-features = cursor,no-sudo,title,ssh-env,ssh-terminfo,path
+
+# --- Thème -------------------------------------------------------------------
+# Miroir du thème Zellij (~/.config/zellij/config.kdl, theme "catppuccin-mocha").
+# Nom exact du thème intégré au binaire Ghostty (voir ghostty +list-themes).
+theme = Catppuccin Mocha
+
+# --- Optionnel (à décommenter au besoin) ------------------------------------
+#background-blur-radius = 20
+#background-opacity = 0.9
+#window-save-state = always    # macOS uniquement, sans effet sur Linux
 #keybind = cmd+s>r = reload_config
 #keybind = cmd+s>x = close_surface
-
