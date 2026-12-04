@@ -64,7 +64,22 @@ attention {
 // Wasm pérenne en dehors de /tmp (tmpfs) :
 plugins {
     room location="file:~/.local/share/zellij/plugins/room.wasm"
-    forgot location="file:~/.local/share/zellij/plugins/zellij_forgot.wasm"
+    forgot location="file:~/.local/share/zellij/plugins/zellij_forgot.wasm" {
+        // Liste auto des binds Zellij coupée (le source compare au littéral
+        // "false") : seuls les binds du cockpit. Options = paires libellé -> clé
+        // (src/main.rs : BTreeMap<String, String>, tri alphabétique au rendu).
+        LOAD_ZELLIJ_BINDINGS "false"
+        "Plein écran du pane focus" "Alt f"
+        "Nouveau pane (en bas)" "Alt n"
+        "Nouveau onglet" "Alt t"
+        "Onglets : recherche / commutation" "Ctrl o T"
+        "Cheat-sheet des keybinds" "Ctrl o F"
+        "Détacher la session" "Ctrl o d"
+        "Carte de session" "Ctrl o i"
+        "Gestionnaire de sessions" "Ctrl o w"
+        "Pane suivant qui attend" "Ctrl o n"
+        "Basculer de session" "Ctrl o Tab"
+    }
     tabula location="file:~/.local/share/zellij/plugins/zellij-tabula.wasm" {
         home_dir "/home/benedett"
     }
