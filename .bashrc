@@ -121,4 +121,24 @@ fzf_zoxide_cd() {
   dir=$(zoxide query -l | fzf --height 40% --reverse) && cd "$dir"
 }
 
+# Nouvelle session Zellij nommée <hostname>-<lettre libre> (A, B, C, …) :
+# t1f0-fab-12-A, t1f0-fab-12-B, … Passe au-dessus des noms déjà pris,
+# y compris les sessions EXITED persistées (évite la résurrection
+# accidentelle d'une homonyme). Lettre libérée si la session est supprimée.
+znew() {
+  local host="${HOSTNAME%%.*}" name letter
+  for letter in A B C D E F G H I J K L M N O P Q R S T U V W X Y Z; do
+    name="${host}-${letter}"
+    if ! zellij list-sessions 2>/dev/null | awk '{print $1}' | grep -qx "$name"; then
+      zellij attach --create "$name"
+      return
+    fi
+  done
+  echo "znew: aucune lettre libre (A-Z)" >&2
+  return 1
+}
+
 bind -x '"\C-f": fzf_zoxide_cd'
+. "$HOME/.cargo/env"
+
+. "$HOME/.config/laravel-cli/env.sh"
