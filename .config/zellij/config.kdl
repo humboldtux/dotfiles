@@ -11,6 +11,8 @@
 theme "catppuccin-mocha"
 
 // --- Layout, sessions, frames -------------------------------------------------
+// Pas d'écran « About Zellij » / tips au démarrage d'une session.
+show_startup_tips false
 // Layout par défaut au démarrage (habitude existante).
 default_layout "compact"
 // Plusieurs clients attachés voient la même vue (habitude existante).
@@ -56,10 +58,22 @@ attention {
 
 // --- Plugins ------------------------------------------------------------------
 // room (rvcas) : recherche/commutation d'onglets fuzzy — Ctrl o puis T.
-// Retenu au labo agent-lab 2026-12-04 (cf. ~/agent-lab/zellij/RESULTS.md §11).
+// zj-forgot (karimould) : cheat-sheet des keybinds actifs en floating pane — Ctrl o puis F.
+// zellij-tabula (bezbac) : rename auto des onglets d'après le cwd des panes (aucune UI).
+// Retenus au labo agent-lab 2026-12-04 (cf. ~/agent-lab/zellij/RESULTS.md §11-12).
 // Wasm pérenne en dehors de /tmp (tmpfs) :
 plugins {
     room location="file:~/.local/share/zellij/plugins/room.wasm"
+    forgot location="file:~/.local/share/zellij/plugins/zellij_forgot.wasm"
+    tabula location="file:~/.local/share/zellij/plugins/zellij-tabula.wasm" {
+        home_dir "/home/benedett"
+    }
+}
+
+// Chargement automatique à la création de session :
+// tabula renomme les onglets par cwd dès qu'un pane existe (sans UI, pane invisible).
+load_plugins {
+    tabula
 }
 
 // --- Keybinds (habitudes existantes ; merge sur les defaults, pas clear) -------
@@ -77,6 +91,11 @@ keybinds {
                 ignore_case true
                 quick_jump true
             }
+            SwitchToMode "Normal"
+        }
+        // zj-forgot : cheat-sheet des keybinds (Ctrl o F)
+        bind "F" {
+            LaunchOrFocusPlugin "forgot" { floating true; }
             SwitchToMode "Normal"
         }
     }
