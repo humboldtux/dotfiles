@@ -54,11 +54,30 @@ attention {
     }
 }
 
+// --- Plugins ------------------------------------------------------------------
+// room (rvcas) : recherche/commutation d'onglets fuzzy — Ctrl o puis T.
+// Retenu au labo agent-lab 2026-12-04 (cf. ~/agent-lab/zellij/RESULTS.md §11).
+// Wasm pérenne en dehors de /tmp (tmpfs) :
+plugins {
+    room location="file:~/.local/share/zellij/plugins/room.wasm"
+}
+
 // --- Keybinds (habitudes existantes ; merge sur les defaults, pas clear) -------
 keybinds {
     normal {
         bind "Alt f" { ToggleFocusFullscreen; }
         bind "Alt n" { NewPane "Down"; }
         bind "Alt t" { NewTab; }
+    }
+    session {
+        // room : search/switch d'onglets (Ctrl o T)
+        bind "T" {
+            LaunchOrFocusPlugin "room" {
+                floating true
+                ignore_case true
+                quick_jump true
+            }
+            SwitchToMode "Normal"
+        }
     }
 }
