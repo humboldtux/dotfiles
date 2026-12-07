@@ -139,6 +139,15 @@ znew() {
 }
 
 bind -x '"\C-f": fzf_zoxide_cd'
-. "$HOME/.cargo/env"
+# Sources conditionnelles : ces fichiers n'existent pas sur toutes les
+# machines partageant ce dotfile (yadm).
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+[ -f "$HOME/.config/laravel-cli/env.sh" ] && . "$HOME/.config/laravel-cli/env.sh"
 
-. "$HOME/.config/laravel-cli/env.sh"
+# Node >= 21 (builds officiels, ex: ~/.local/bin/node v22) utilise le store
+# de CAs Mozilla embarque dans le binaire et ignore /etc/ssl/certs : sans ce
+# flag, les processes node du shell ne verifient pas la CA interne IUT
+# (cert ai-cent-01.campus.unice.fr). Incident 2026-12-05/06 —
+# notes/2026-12-06-audit-parc-node-use-system-ca.md (services user :
+# ~/.config/environment.d/10-node-system-ca.conf).
+export NODE_USE_SYSTEM_CA=1
